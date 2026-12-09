@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Staff can copy an application form (survey) from the survey dashboard. The copy is named "Copy of …", keeps the settings, questions and validators, gets fresh slugs and question keys, carries no answers and is not linked to an event; it opens in the form editor.
 - Membership `started`/`until` are dates; membership runs one year from joining and early renewal extends from the current end date (admins can edit both dates). Existing rows migrate to `until = Dec 31 of the stored year`.
 - Membership records `organization` and `organization_type`; existing members are asked to fill them in on their next visit (`/membership/details`).
 - Membership admin lists name, last name, first name, email, organization, type and dates; filters, search and the Excel export are extended.
