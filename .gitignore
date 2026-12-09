@@ -158,3 +158,6 @@ token.json
 
 # uv writes this on `uv run`; deps come from pyproject via `uv pip install`, never commit it.
 uv.lock
+
+# npm dependencies for the asset build (`npm ci`)
+node_modules/
