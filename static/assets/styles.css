@@ -116,6 +116,24 @@ h1 {
 }
 
 /**
+ * @module fix-django-forms.scss
+ * @changed 2024.04.08, 19:37
+ */
+/* Breakpoints list, according to `static/bootstrap-5.3.2-src/scss/_variables.scss`:
+ * - xs: 0
+ * - sm: 576px
+ * - md: 768px
+ * - lg: 992px
+ * - xl: 1200px
+ * - xxl: 1400px
+ */
+#div_id_payment_method .form-check {
+  display: inline-block;
+  margin-right: 16px;
+  float: left;
+}
+
+/**
  * @module body
  * @changed 2024.03.08, 13:30
  */
