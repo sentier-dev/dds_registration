@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="djf-panel text-center text-muted">
+  <p class="h5">{% trans "There's nothing here yet." %}</p>
+  {% if user.is_superuser %}
+    <a href="{% url 'djf_surveys:admin_create_survey' %}" class="btn btn-primary mt-2">{% trans "Create a form" %}</a>
+  {% endif %}
+</div>

@@ -1,60 +1,35 @@
-<div>
-    
-    <div class="flex -space-x-4 hover:space-x-1 float-right">
-        <a href="{% url 'djf_surveys:create' survey.slug %}" class="z-20 block p-4 text-purple-700 transition-all bg-purple-100 border-2 border-white rounded-full active:bg-purple-50 hover:scale-110 focus:outline-none focus:ring"
-                type="button">
-                {% include "djf_surveys/buttons/add_button.html" %}
-        </a>
-
-        {% if user.is_superuser %}
-            <a href="{% url 'djf_surveys:admin_forms_survey' survey.slug %}" class="z-20 block p-4 text-blue-700 transition-all bg-blue-100 border-2 border-white rounded-full active:bg-blue-50 hover:scale-110 focus:outline-none focus:ring"
-                    type="button">
-                {% include "djf_surveys/buttons/edit_button.html" %}
-            </a>
-
-            <a href="{% url 'djf_surveys:admin_summary_survey' survey.slug %}" class="z-30 block p-4 text-green-700 transition-all bg-green-100 border-2 border-white rounded-full hover:scale-110 focus:outline-none focus:ring active:bg-gren50"
-                    type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
-                </svg>
-            </a>
-
-            {# Added by dds_registration: copy this survey and its questions #}
-            <form method="post" action="{% url 'djf_surveys:admin_copy_survey' survey.slug %}" class="z-30 block">
-                {% csrf_token %}
-                <button type="submit" title="Copy this form" aria-label="Copy this form"
-                        class="block p-4 text-amber-700 transition-all bg-amber-100 border-2 border-white rounded-full hover:scale-110 focus:outline-none focus:ring active:bg-amber-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                </button>
-            </form>
-
-            <button class="button-delete z-30 block p-4 text-red-700 transition-all bg-red-100 border-2 border-white rounded-full hover:scale-110 focus:outline-none focus:ring active:bg-red-50"
-                    data-te-toggle="modal"
-                    data-te-target="#modalDelete"
-                    data-mdb-object_name="{{ survey.name }}"
-                    data-mdb-object_delete_url="{% url 'djf_surveys:admin_delete_survey' survey.slug %}">
-                {% include "djf_surveys/buttons/delete_button.html" %}
-            </button>
-        {% endif %}
-    </div>
-
-    <a class="relative block p-8 overflow-hidden border border-gray-100 rounded-lg bg-white" href="{% if user.is_authenticated %}{% url 'djf_surveys:detail' survey.slug %}{% else %}{% url 'djf_surveys:create' survey.slug %}{% endif %}">
-        <span class="absolute inset-x-0 bottom-0 h-2  bg-gradient-to-r from-green-300 via-blue-500 to-purple-600"></span>
-        <div class="justify-between sm:flex">
-            <div>
-                <h5 class="text-xl font-bold text-gray-900">
-                    {{ survey.name }}
-                </h5>
-            </div>
-        </div>
-
-        <div class="mt-4 sm:pr-8">
-            <p class="text-sm text-gray-500">
-                {{ survey.description }}
-            </p>
-        </div>
+{% load i18n %}
+{% comment %}Overrides django-form-surveys: Bootstrap card, plus a Copy action (dds_registration).{% endcomment %}
+<article class="card djf-survey-card h-100">
+  <div class="card-body">
+    <h2 class="card-title h5">
+      <a class="stretched-link" href="{% if user.is_authenticated %}{% url 'djf_surveys:detail' survey.slug %}{% else %}{% url 'djf_surveys:create' survey.slug %}{% endif %}">{{ survey.name }}</a>
+    </h2>
+    {% if survey.description %}<p class="card-text text-muted">{{ survey.description }}</p>{% endif %}
+  </div>
+  <div class="card-footer djf-actions">
+    <a href="{% url 'djf_surveys:create' survey.slug %}" class="btn btn-sm btn-outline-primary" title="{% trans 'Fill in this form' %}">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {% trans "Respond" %}
     </a>
-</div>
+    {% if user.is_superuser %}
+      <a href="{% url 'djf_surveys:admin_forms_survey' survey.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-pencil" aria-hidden="true"></i> {% trans "Edit" %}
+      </a>
+      <a href="{% url 'djf_surveys:admin_summary_survey' survey.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-pie-chart" aria-hidden="true"></i> {% trans "Summary" %}
+      </a>
+      <form method="post" action="{% url 'djf_surveys:admin_copy_survey' survey.slug %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-primary" title="{% trans 'Copy this form and its questions' %}">
+          <i class="bi bi-copy" aria-hidden="true"></i> {% trans "Copy" %}
+        </button>
+      </form>
+      <button type="button" class="btn btn-sm btn-outline-danger button-delete ms-auto"
+              data-bs-toggle="modal" data-bs-target="#modalDelete"
+              data-object-name="{{ survey.name }}"
+              data-object-delete-url="{% url 'djf_surveys:admin_delete_survey' survey.slug %}">
+        <i class="bi bi-trash" aria-hidden="true"></i> {% trans "Delete" %}
+      </button>
+    {% endif %}
+  </div>
+</article>

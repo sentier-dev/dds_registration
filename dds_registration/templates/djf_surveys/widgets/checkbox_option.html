@@ -1,0 +1,4 @@
+<div class="form-check">
+  <input type="{{ widget.type }}" name="{{ widget.name }}" class="form-check-input"{% if widget.value != None %} value="{{ widget.value }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
+  <label class="form-check-label"{% if widget.attrs.id %} for="{{ widget.attrs.id }}"{% endif %}>{{ widget.label }}</label>
+</div>

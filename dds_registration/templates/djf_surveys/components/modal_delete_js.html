@@ -1,0 +1,13 @@
+<script>
+  // Fill the shared delete modal from the button that opened it
+  (function () {
+    var modal = document.getElementById('modalDelete');
+    if (!modal) return;
+    modal.addEventListener('show.bs.modal', function (event) {
+      var button = event.relatedTarget;
+      if (!button) return;
+      modal.querySelector('#object_name').textContent = button.getAttribute('data-object-name');
+      modal.querySelector('#confirmDeleteButton').href = button.getAttribute('data-object-delete-url');
+    });
+  })();
+</script>

@@ -1,0 +1,46 @@
+{% extends get_master_template %}
+{% load i18n static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'djf_surveys/css/rating.css' %}" />
+{% endblock %}
+
+{% block survey_content %}
+  <header class="djf-page-header djf-page-header-actions">
+    <h1 class="page-title">{% trans "Responses" %}: {{ object.name }}</h1>
+    <div class="djf-actions">
+      {% if user.is_superuser %}
+        <a href="{% url 'djf_surveys:admin_download_survey' survey.slug %}" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-download" aria-hidden="true"></i> {% trans "Download CSV" %}
+        </a>
+        <a href="{% url 'djf_surveys:admin_summary_survey' survey.slug %}" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-pie-chart" aria-hidden="true"></i> {% trans "Summary" %}
+        </a>
+      {% endif %}
+      <a href="{% url 'djf_surveys:create' survey.slug %}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> {% trans "New response" %}
+      </a>
+      <button type="button" class="btn btn-outline-primary btn-sm button-share" data-share-link="{% url 'djf_surveys:share_link' survey.slug %}">
+        <i class="bi bi-share" aria-hidden="true"></i> {% trans "Copy link" %}
+      </button>
+    </div>
+  </header>
+
+  {% if page_obj %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for object in page_obj %}
+        <div class="col">{% include "djf_surveys/components/card_list_answer.html" %}</div>
+      {% endfor %}
+    </div>
+    {% include "djf_surveys/components/pagination.html" %}
+  {% else %}
+    {% include "djf_surveys/components/empty_state.html" %}
+  {% endif %}
+
+  {% include "djf_surveys/components/modal_delete.html" %}
+{% endblock %}
+
+{% block extra_js %}
+  {% include "djf_surveys/components/modal_delete_js.html" %}
+  {% include "djf_surveys/components/share_link_button_js.html" %}
+{% endblock %}

@@ -1,0 +1,203 @@
+/**
+ * @module surveys.scss
+ * Application forms (django-form-surveys) in the site theme. Templates are
+ * overridden in `dds_registration/templates/djf_surveys/`.
+ */
+
+@import '../shared';
+
+.djf-surveys {
+  padding-bottom: 2rem;
+
+  .page-title {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.djf-subtitle {
+  color: $mutedTextColor;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+.djf-page-header {
+  margin-bottom: 1.5rem;
+}
+
+.djf-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.djf-narrow {
+  max-width: 720px;
+}
+
+// White panel on the beige page, like content boxes on the homepage
+.djf-panel {
+  background-color: $surfaceColor;
+  border: 1px solid $borderColor;
+  border-radius: $borderRadius;
+  padding: 2rem;
+  @media (max-width: $screenSmMax) {
+    padding: 1.25rem;
+  }
+}
+
+.djf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Sub-navigation on the staff pages
+.djf-admin-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $borderColor;
+  .djf-admin-nav-home {
+    color: $primaryColor;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      color: $accentColor;
+    }
+  }
+}
+
+.djf-search {
+  max-width: 420px;
+}
+
+// Survey cards: the title link covers the card, the actions sit above it
+.djf-survey-card {
+  transition:
+    border-color $transitionTime,
+    box-shadow $transitionTime;
+  &:hover {
+    border-color: $accentColor;
+    box-shadow: 0 4px 16px rgba($primaryColor, 0.08);
+  }
+  .card-title a {
+    color: $primaryColor;
+    text-decoration: none;
+  }
+  .card-footer {
+    position: relative;
+    z-index: 2; // Above the stretched link
+    background-color: transparent;
+  }
+}
+
+.djf-answer-card {
+  dt {
+    font-weight: 600;
+    color: $primaryColor;
+  }
+  dd {
+    margin-bottom: 0.75rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Form builder
+.djf-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.djf-question-card {
+  .card-header {
+    cursor: move;
+  }
+  .card-body .djf-field {
+    margin-bottom: 0 !important;
+  }
+}
+
+.djf-drag-handle {
+  color: $mutedTextColor;
+}
+
+.djf-type-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid $borderColor;
+  border-radius: $borderRadius;
+  color: $defaultTextColor;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    border-color $transitionTime,
+    color $transitionTime;
+  i {
+    font-size: 1.25rem;
+    color: $primaryColor;
+  }
+  &:hover {
+    border-color: $accentColor;
+    color: $primaryColor;
+  }
+}
+
+// Choices editor widget (djf_surveys/widgets/inline_choices.html)
+.djf-field-choice {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.djf-success-icon {
+  display: block;
+  font-size: 3.5rem;
+  color: $accentColor;
+  margin-bottom: 0.5rem;
+}
+
+.djf-success-content {
+  margin: 1rem 0 1.5rem;
+}
+
+// Summary page: markup is generated in Python (djf_surveys.summary) with
+// Tailwind class names, so style it by structure here.
+.djf-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  blockquote {
+    background-color: $surfaceColor;
+    border: 1px solid $borderColor;
+    border-radius: $borderRadius;
+    padding: 1.5rem;
+    margin: 0;
+    height: 100%;
+    box-shadow: none !important; // Its Tailwind `shadow-lg` class is also a Bootstrap utility
+  }
+  .bg-yellow-100 {
+    background-color: $beigeSubtleColor;
+    border-radius: $borderRadius;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .flex {
+    display: flex;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+}

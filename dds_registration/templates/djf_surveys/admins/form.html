@@ -1,0 +1,27 @@
+{% extends "djf_surveys/admins/master.html" %}
+{% load i18n %}
+{% comment %}Survey settings and question forms (create and edit).{% endcomment %}
+
+{% block extra_css %}
+  {# In <head>, before require.js: the rich-text editor's scripts must not register as AMD modules #}
+  {{ form.media }}
+{% endblock %}
+
+{% block survey_content %}
+  <div class="djf-narrow">
+    {% include "djf_surveys/components/survey_header.html" %}
+    <form method="post" class="djf-panel">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        {% include "djf_surveys/components/form_field.html" %}
+      {% endfor %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
+        <a href="{% if view.survey %}{% url 'djf_surveys:admin_forms_survey' view.survey.slug %}{% elif object.slug %}{% url 'djf_surveys:admin_forms_survey' object.slug %}{% else %}{% url 'djf_surveys:admin_survey' %}{% endif %}" class="btn btn-outline-primary">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

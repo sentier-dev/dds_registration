@@ -1,0 +1,27 @@
+{% extends "djf_surveys/admins/master.html" %}
+{% load static i18n %}
+
+{% block extra_css %}
+  {# Chart.js in <head>, before require.js, so it attaches to window #}
+  {{ chart_js_src|safe }}
+  <link rel="stylesheet" href="{% static 'djf_surveys/css/rating.css' %}" />
+{% endblock %}
+
+{% block survey_content %}
+  <header class="djf-page-header djf-page-header-actions">
+    <h1 class="page-title">{% trans "Summary" %}: {{ object.name }}</h1>
+    <div class="djf-actions">
+      <a href="{% url 'djf_surveys:detail' object.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-list-ul" aria-hidden="true"></i> {% trans "Responses" %}
+      </a>
+      <a href="{% url 'djf_surveys:admin_download_survey' object.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-download" aria-hidden="true"></i> {% trans "Download CSV" %}
+      </a>
+    </div>
+  </header>
+
+  {# The chart markup comes from djf_surveys.summary (Python); `.djf-summary` styles it #}
+  <div class="djf-summary">
+    {{ summary.generate|safe }}
+  </div>
+{% endblock %}
