@@ -1,0 +1,5 @@
+{% comment %}Page heading for survey pages. Uses title_page and, if set, sub_title_page.{% endcomment %}
+<header class="djf-page-header">
+  <h1 class="page-title">{{ title_page }}</h1>
+  {% if sub_title_page %}<p class="lead djf-subtitle">{{ sub_title_page }}</p>{% endif %}
+</header>

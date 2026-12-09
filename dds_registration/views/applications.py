@@ -1,10 +1,13 @@
 from django.contrib import messages
-from django.shortcuts import redirect
+from django.contrib.admin.views.decorators import staff_member_required
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils.text import capfirst
-from djf_surveys.models import UserAnswer
+from django.views.decorators.http import require_POST
+from djf_surveys.models import Survey, UserAnswer
 from djf_surveys.views import CreateSurveyFormView, EditSurveyFormView
 
+from ..core.helpers.surveys import copy_survey
 from ..models import Registration
 
 
@@ -92,3 +95,13 @@ class EditApplicationFormView(EditSurveyFormView):
 
     def get_success_url(self):
         return reverse("profile")
+
+
+@require_POST
+@staff_member_required
+def copy_survey_view(request, slug):
+    """Copy a survey with its questions, then open the copy for editing."""
+    survey = get_object_or_404(Survey, slug=slug)
+    new_survey = copy_survey(survey)
+    messages.success(request, f'Copied "{survey.name}". You are now editing the copy.')
+    return redirect("djf_surveys:admin_forms_survey", slug=new_survey.slug)

@@ -1,6 +1,7 @@
 /**
  * @module customize.scss
- * @changed 2024.03.11, 13:52
+ * Bootstrap tokens set to the DdS homepage look (Nunito, beige page, dark green
+ * headings, sage link hover, 8px radius).
  */
 
 @import '../shared';
@@ -8,4 +9,55 @@
 :root {
   // --bs-body-font-size: #{$defaultFontSize};
   --bs-body-font-family: #{$defaultFontFamily};
+  --bs-body-color: #{$defaultTextColor};
+  --bs-body-bg: #{$backgroundColor};
+  --bs-body-line-height: 1.7;
+  --bs-heading-color: #{$primaryColor};
+  --bs-secondary-color: #{$mutedTextColor};
+  --bs-secondary-bg: #{$beigeSubtleColor};
+  --bs-tertiary-bg: #{$beigeSubtleColor};
+  --bs-border-color: #{$borderColor};
+  --bs-border-radius: #{$borderRadius};
+  --bs-border-radius-lg: #{$borderRadius};
+  --bs-card-bg: #{$surfaceColor};
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 {
+  letter-spacing: -0.02em;
+}
+
+.card {
+  --bs-card-bg: #{$surfaceColor};
+  --bs-card-border-color: #{$borderColor};
+  --bs-card-cap-bg: #{$beigeSubtleColor};
+}
+
+.btn {
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.form-control,
+.form-select {
+  background-color: $surfaceColor;
+}
+
+.text-muted {
+  color: $mutedTextColor !important;
 }

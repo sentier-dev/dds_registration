@@ -1,0 +1,19 @@
+{% extends get_master_template %}
+{% load i18n %}
+
+{% block survey_content %}
+  <div class="djf-narrow">
+    <div class="djf-panel text-center">
+      <i class="bi bi-check-circle djf-success-icon" aria-hidden="true"></i>
+      <h1 class="page-title">{% trans "Thank you for completing this form" %}</h1>
+      <div class="djf-success-content">
+        {% if object.success_page_content %}
+          {{ object.success_page_content|safe }}
+        {% else %}
+          <p>{% trans "We have received your answers." %}</p>
+        {% endif %}
+      </div>
+      <a href="{{ link_back_on_success_page }}" class="btn btn-primary">{% trans "Back" %}</a>
+    </div>
+  </div>
+{% endblock %}

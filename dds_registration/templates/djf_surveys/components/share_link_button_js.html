@@ -1,0 +1,18 @@
+{% load i18n %}
+{% trans "Link copied" as copied_text %}{% trans "Copy this link" as copy_text %}
+<script>
+  // Copy a survey's public link to the clipboard
+  (function () {
+    var buttons = document.getElementsByClassName('button-share');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var fullLink = location.origin + e.currentTarget.getAttribute('data-share-link');
+        navigator.clipboard.writeText(fullLink).then(
+          function () { alert('{{ copied_text|escapejs }}: ' + fullLink); },
+          function () { prompt('{{ copy_text|escapejs }}', fullLink); }
+        );
+      });
+    }
+  })();
+</script>

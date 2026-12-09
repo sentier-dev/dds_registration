@@ -1,0 +1,13 @@
+{% extends "djf_surveys/master.html" %}
+{% load i18n %}
+
+{% block survey_nav %}
+  <nav class="djf-admin-nav" aria-label="{% trans 'Application forms' %}">
+    <a href="{% url 'djf_surveys:admin_survey' %}" class="djf-admin-nav-home">
+      <i class="bi bi-ui-checks-grid" aria-hidden="true"></i> {% trans "All application forms" %}
+    </a>
+    <a href="{% url 'djf_surveys:admin_create_survey' %}" class="btn btn-sm btn-outline-primary">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {% trans "New form" %}
+    </a>
+  </nav>
+{% endblock survey_nav %}

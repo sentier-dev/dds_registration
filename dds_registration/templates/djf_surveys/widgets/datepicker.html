@@ -1,0 +1,2 @@
+{% comment %}Native date input (replaces the tw-elements datepicker). Submits YYYY-MM-DD, which DateField accepts.{% endcomment %}
+<input type="date" name="{{ widget.name }}"{% if widget.value != None %} value="{{ widget.value|stringformat:'s'|slice:':10' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>

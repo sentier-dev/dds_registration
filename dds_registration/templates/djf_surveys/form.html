@@ -1,0 +1,23 @@
+{% extends get_master_template %}
+{% load i18n static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'djf_surveys/css/rating.css' %}" />
+{% endblock %}
+
+{% block survey_content %}
+  <div class="djf-narrow">
+    {% include "djf_surveys/components/survey_header.html" %}
+
+    <form method="post" class="djf-panel">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        {% include "djf_surveys/components/form_field.html" %}
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-lg">{% trans "Submit" %}</button>
+    </form>
+  </div>
+{% endblock %}

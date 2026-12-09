@@ -44,23 +44,10 @@
   <link href="{% if settings.DEV %}{% static 'vendor/bootstrap-5.3.2/css/bootstrap.css' %}{% else %}https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css{% endif %}" rel="stylesheet" type="text/css" />
   <link href="{% if settings.DEV %}{% static 'vendor/bootstrap-icons-1.11.3/font/bootstrap-icons.css' %}{% else %}https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css{% endif %}" rel="stylesheet" type="text/css" />
 
-  <!-- Webfonts -->
-  {% if True and settings.DEV %}
-  <link href="{% static 'vendor/webfonts/roboto/300.css' %}" rel="stylesheet" type="text/css" />
-  <link href="{% static 'vendor/webfonts/roboto/400.css' %}" rel="stylesheet" type="text/css" />
-  <link href="{% static 'vendor/webfonts/roboto/500.css' %}" rel="stylesheet" type="text/css" />
-  <link href="{% static 'vendor/webfonts/roboto/700.css' %}" rel="stylesheet" type="text/css" />
-  {% else %}
+  <!-- Webfonts: Nunito, as on the DdS homepage -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  {% comment %}
-    Full link for the google font:
-    - https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap
-    Get customized link:
-    - https://fonts.google.com/selection/embed
-  {% endcomment %}
-  {% endif %}
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   {% compress css %}
   {% if settings.USE_DJANGO_PREPROCESSORS %}
@@ -71,6 +58,10 @@
   {% endcompress css %}
 
   <!-- CSS }}} -->
+
+  {# Page-specific head content. Scripts placed here run before require.js is loaded, so UMD libraries (jQuery UI, Chart.js) attach to `window` instead of registering anonymous AMD modules. #}
+  {% block extra_head %}
+  {% endblock extra_head %}
 </head>
 <body class="{% block body_class %}default{% endblock %}">
 

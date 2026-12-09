@@ -1,0 +1,13 @@
+{% comment %}Search box, survey cards, pagination and the delete modal. Shared by the public and admin survey lists.{% endcomment %}
+{% include "djf_surveys/components/search_form.html" %}
+{% if object_list %}
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for survey in page_obj %}
+      <div class="col">{% include "djf_surveys/components/card_list_survey.html" %}</div>
+    {% endfor %}
+  </div>
+  {% include "djf_surveys/components/pagination.html" %}
+{% else %}
+  {% include "djf_surveys/components/empty_state.html" %}
+{% endif %}
+{% include "djf_surveys/components/modal_delete.html" %}

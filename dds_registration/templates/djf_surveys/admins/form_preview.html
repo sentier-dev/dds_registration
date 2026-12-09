@@ -1,0 +1,103 @@
+{% extends "djf_surveys/admins/master.html" %}
+{% load djf_survey_tags i18n static %}
+{% comment %}Form builder: the survey's questions, in order, with edit/delete/reorder.{% endcomment %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'djf_surveys/css/rating.css' %}" />
+  {# In <head>, before require.js, so jQuery UI attaches to window.jQuery instead of registering an anonymous AMD module #}
+  <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+{% endblock %}
+
+{% block survey_content %}
+  <header class="djf-page-header djf-page-header-actions">
+    <div>
+      <h1 class="page-title">{{ title_page }}</h1>
+      {% if sub_title_page %}<p class="lead djf-subtitle">{{ sub_title_page }}</p>{% endif %}
+    </div>
+    <div class="djf-actions">
+      <a href="{% url 'djf_surveys:admin_edit_survey' object.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-gear" aria-hidden="true"></i> {% trans "Settings" %}
+      </a>
+      <a href="{% url 'djf_surveys:detail' object.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-list-ul" aria-hidden="true"></i> {% trans "Responses" %}
+      </a>
+      <button type="button" class="btn btn-sm btn-outline-primary button-share" data-share-link="{% url 'djf_surveys:share_link' object.slug %}">
+        <i class="bi bi-share" aria-hidden="true"></i> {% trans "Copy link" %}
+      </button>
+      <form method="post" action="{% url 'djf_surveys:admin_copy_survey' object.slug %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-primary" title="{% trans 'Copy this form and its questions' %}">
+          <i class="bi bi-copy" aria-hidden="true"></i> {% trans "Copy" %}
+        </button>
+      </form>
+      <button type="button" class="btn btn-sm btn-outline-danger button-delete"
+              data-bs-toggle="modal" data-bs-target="#modalDelete"
+              data-object-name="{{ object.name }}"
+              data-object-delete-url="{% url 'djf_surveys:admin_delete_survey' object.slug %}">
+        <i class="bi bi-trash" aria-hidden="true"></i> {% trans "Delete" %}
+      </button>
+    </div>
+  </header>
+
+  <div class="djf-narrow">
+    {% if form.fields %}
+      <p class="small text-muted"><i class="bi bi-arrows-move" aria-hidden="true"></i> {% trans "Drag questions to reorder them." %}</p>
+    {% endif %}
+    <div id="sortable" class="djf-question-list">
+      {% for field in form %}
+        <div class="card djf-question-card" id="{{ field|get_id_field }}">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-grip-vertical djf-drag-handle" aria-hidden="true" title="{% trans 'Drag to reorder' %}"></i>
+            <span class="flex-grow-1 small text-muted">{% trans "Question" %} {{ forloop.counter }}</span>
+            <a href="{% url 'djf_surveys:admin_edit_question' field|get_id_field %}" class="btn btn-sm btn-outline-primary" title="{% trans 'Edit question' %}" aria-label="{% trans 'Edit question' %}">
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="btn btn-sm btn-outline-danger button-delete" title="{% trans 'Delete question' %}" aria-label="{% trans 'Delete question' %}"
+                    data-bs-toggle="modal" data-bs-target="#modalDelete"
+                    data-object-name="{{ field.label }}"
+                    data-object-delete-url="{% url 'djf_surveys:admin_delete_question' field|get_id_field %}">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            {% include "djf_surveys/components/form_field.html" %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="djf-panel text-center text-muted">{% trans "This form has no questions yet." %}</div>
+      {% endfor %}
+    </div>
+
+    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#addQuestion">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {% trans "Add a question" %}
+    </button>
+  </div>
+
+  {% include "djf_surveys/components/modal_delete.html" %}
+  {% include "djf_surveys/components/modal_choice_field_type.html" %}
+{% endblock %}
+
+{% block extra_js %}
+  {% trans "An error occurred while saving the new order." as order_error %}
+  <script>
+    jQuery(function ($) {
+      $('#sortable').sortable({
+        handle: '.card-header',
+        opacity: 0.7,
+        update: function () {
+          $.ajax({
+            url: "{% url 'djf_surveys:admin_change_order_question' %}",
+            type: 'POST',
+            headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+            data: { order_question: $(this).sortable('toArray').toString() },
+            dataType: 'json',
+            error: function () { alert('{{ order_error|escapejs }}'); },
+          });
+        },
+      });
+    });
+  </script>
+  {% include "djf_surveys/components/modal_delete_js.html" %}
+  {% include "djf_surveys/components/share_link_button_js.html" %}
+{% endblock %}

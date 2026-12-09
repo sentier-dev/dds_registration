@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="modal fade" id="modalDelete" tabindex="-1" aria-labelledby="modalDeleteLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="modalDeleteLabel">{% trans "Delete?" %}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">{% trans "Are you sure you want to delete" %} <strong id="object_name"></strong>? {% trans "This cannot be undone." %}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+        <a id="confirmDeleteButton" class="btn btn-danger" href="#">{% trans "Delete" %}</a>
+      </div>
+    </div>
+  </div>
+</div>

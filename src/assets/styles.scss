@@ -7,6 +7,8 @@
 @import 'common/forms';
 @import 'common/customize';
 
+@import 'common/fix-django-forms';
+
 // @import 'test/test'; // DEBUG
 
 @import 'body/body';
@@ -22,5 +24,7 @@
 
 @import 'events-list-table/events-list-table';
 @import 'events-list-block/events-list-block';
+
+@import 'surveys/surveys';
 
 // @import 'membership-choose-list/membership-choose-list'; // UNUSED?

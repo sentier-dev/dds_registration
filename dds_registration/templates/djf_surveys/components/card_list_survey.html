@@ -1,0 +1,35 @@
+{% load i18n %}
+{% comment %}Overrides django-form-surveys: Bootstrap card, plus a Copy action (dds_registration).{% endcomment %}
+<article class="card djf-survey-card h-100">
+  <div class="card-body">
+    <h2 class="card-title h5">
+      <a class="stretched-link" href="{% if user.is_authenticated %}{% url 'djf_surveys:detail' survey.slug %}{% else %}{% url 'djf_surveys:create' survey.slug %}{% endif %}">{{ survey.name }}</a>
+    </h2>
+    {% if survey.description %}<p class="card-text text-muted">{{ survey.description }}</p>{% endif %}
+  </div>
+  <div class="card-footer djf-actions">
+    <a href="{% url 'djf_surveys:create' survey.slug %}" class="btn btn-sm btn-outline-primary" title="{% trans 'Fill in this form' %}">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> {% trans "Respond" %}
+    </a>
+    {% if user.is_superuser %}
+      <a href="{% url 'djf_surveys:admin_forms_survey' survey.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-pencil" aria-hidden="true"></i> {% trans "Edit" %}
+      </a>
+      <a href="{% url 'djf_surveys:admin_summary_survey' survey.slug %}" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-pie-chart" aria-hidden="true"></i> {% trans "Summary" %}
+      </a>
+      <form method="post" action="{% url 'djf_surveys:admin_copy_survey' survey.slug %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-primary" title="{% trans 'Copy this form and its questions' %}">
+          <i class="bi bi-copy" aria-hidden="true"></i> {% trans "Copy" %}
+        </button>
+      </form>
+      <button type="button" class="btn btn-sm btn-outline-danger button-delete ms-auto"
+              data-bs-toggle="modal" data-bs-target="#modalDelete"
+              data-object-name="{{ survey.name }}"
+              data-object-delete-url="{% url 'djf_surveys:admin_delete_survey' survey.slug %}">
+        <i class="bi bi-trash" aria-hidden="true"></i> {% trans "Delete" %}
+      </button>
+    {% endif %}
+  </div>
+</article>

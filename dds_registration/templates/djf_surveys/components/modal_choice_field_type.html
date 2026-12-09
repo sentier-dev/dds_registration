@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="modal fade" id="addQuestion" tabindex="-1" aria-labelledby="addQuestionTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="addQuestionTitle">{% trans "What kind of question?" %}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row row-cols-2 g-2">
+          {% for type_field in get_type_field %}
+            <div class="col">
+              <a href="{% url 'djf_surveys:admin_create_question' object.id type_field.id %}" class="djf-type-choice">
+                <i class="{{ type_field.icon }}" aria-hidden="true"></i>
+                <span>{{ type_field.label }}</span>
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -9,7 +9,8 @@
 
 $defaultFontSize: 14px;
 
-$defaultFontFamily: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+// Matches the DdS homepage (https://www.d-d-s.ch)
+$defaultFontFamily: 'Nunito', 'Helvetica', 'Arial', sans-serif;
 // $defaultFontFamily: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
 // Breakpoints:...
@@ -45,13 +46,26 @@ $midbarCollapse: $collapseWidth;
 
 // Primary color...
 
-$primaryLightColor: #8a9;
-$primaryColor: #486;
-$primaryDarkColor: #375;
-$primaryDarkenColor: color.adjust($primaryDarkColor, $lightness: -10%);
-$primaryDarkestColor: #3c5343;
+// Palette of the DdS homepage (assets/css/dds.css there)...
 
-$primaryColorRgb: 68, 136, 102;
+$primaryLightColor: #4a6652;
+$primaryColor: #3c5343; // Dark green
+$primaryDarkColor: #2d3f33;
+$primaryDarkenColor: color.adjust($primaryDarkColor, $lightness: -5%);
+$primaryDarkestColor: #22302a;
+
+$primaryColorRgb: 60, 83, 67;
+
+$accentColor: #84ae99; // Sage
+$accentColorRgb: 132, 174, 153;
+
+$beigeColor: #f0eee1;
+$beigeSubtleColor: #e8e6d9;
+$beigeMutedColor: #e0ded1;
+$borderColor: #d4d2c5;
+$mutedTextColor: #555;
+
+$borderRadius: 8px;
 
 // Misc colors...
 
@@ -65,9 +79,10 @@ $extralightBlueColor: #def;
 $darkGreenColor: #461;
 $mediumGreenColor: #9a0;
 
-$defaultTextColor: #333;
+$defaultTextColor: #2b2b2b; // Charcoal
 
-$backgroundColor: #fff;
+$backgroundColor: $beigeColor;
+$surfaceColor: #fff; // Cards and form panels on the beige page
 
 // Navbar...
 

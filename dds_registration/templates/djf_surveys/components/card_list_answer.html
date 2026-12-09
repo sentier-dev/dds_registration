@@ -1,0 +1,38 @@
+{% load i18n %}
+{% comment %}One user's answers as a card. Expects `object` (a UserAnswer); `on_detail` hides the "view" link.{% endcomment %}
+<article class="card djf-answer-card h-100">
+  <div class="card-header d-flex align-items-center gap-2">
+    <div class="flex-grow-1">
+      <div class="fw-semibold">{{ object.user|default:_("Anonymous") }}</div>
+      <div class="small text-muted">{{ object.created_at }}</div>
+    </div>
+    {% if object.user == user %}
+      <div class="djf-actions">
+        {% if object.survey.editable %}
+          <a href="{% url 'djf_surveys:edit' object.id %}" class="btn btn-sm btn-outline-primary" title="{% trans 'Edit' %}" aria-label="{% trans 'Edit' %}">
+            <i class="bi bi-pencil" aria-hidden="true"></i>
+          </a>
+        {% endif %}
+        {% if not on_detail %}
+          <a href="{% url 'djf_surveys:detail_result' object.id %}" class="btn btn-sm btn-outline-primary" title="{% trans 'View' %}" aria-label="{% trans 'View' %}">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+          </a>
+        {% endif %}
+        {% if object.survey.deletable %}
+          <button type="button" class="btn btn-sm btn-outline-danger button-delete" title="{% trans 'Delete' %}" aria-label="{% trans 'Delete' %}"
+                  data-bs-toggle="modal" data-bs-target="#modalDelete"
+                  data-object-name="{% trans 'your answer' %}"
+                  data-object-delete-url="{% url 'djf_surveys:delete' object.id %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <dl class="card-body mb-0">
+    {% for answer in object.answer_set.all %}
+      <dt>{{ answer.question.label }}</dt>
+      <dd class="text-break">{{ answer.get_value }}</dd>
+    {% endfor %}
+  </dl>
+</article>

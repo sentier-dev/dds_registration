@@ -1,0 +1,14 @@
+{% extends "djf_surveys/admins/master.html" %}
+{% load i18n %}
+
+{% block survey_content %}
+  <header class="djf-page-header">
+    <h1 class="page-title">{% trans "Application forms" %}</h1>
+    <p class="lead djf-subtitle">{% trans "Build the forms applicants fill in when they register for an event. To start from an earlier form, use Copy." %}</p>
+  </header>
+  {% include "djf_surveys/components/survey_grid.html" %}
+{% endblock %}
+
+{% block extra_js %}
+  {% include "djf_surveys/components/modal_delete_js.html" %}
+{% endblock %}
