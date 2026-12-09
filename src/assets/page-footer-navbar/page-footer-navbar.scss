@@ -3,9 +3,11 @@
  * @changed 2024.03.08, 13:30
  */
 
+@import '../shared';
+
 .page-footer-navbar {
-  $borderColor: #eee;
   border-top: 1px solid $borderColor;
+  background-color: $backgroundColor;
   font-size: 90%;
   // border-bottom: 1px solid $borderColor;
   margin-bottom: 0;
@@ -47,6 +49,10 @@
     margin: 0;
     flex-direction: row;
     .nav-link {
+      color: $mutedTextColor;
+      &:hover {
+        color: $primaryColor;
+      }
       padding-right: var(--bs-navbar-nav-link-padding-x);
       padding-left: var(--bs-navbar-nav-link-padding-x);
     }

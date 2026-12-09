@@ -19,9 +19,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  // Dark primary navbar with background decor...
-  &.navbar-dark.navbar-primary {
-    @include themeBackgroundBefore;
+  // Light beige navbar, as on the homepage...
+  &.navbar-light.navbar-primary {
+    background-color: $backgroundColor;
+    border-bottom: 1px solid $borderColor;
+  }
+  .site-name {
+    color: $primaryColor;
+    font-weight: 600;
   }
   .dropdown-menu#user-menu {
     // Position dropdown popup relative to the right screen side (as the menu is positioned to the right)
@@ -43,11 +48,13 @@
   }
   .nav-link {
     white-space: nowrap;
-    color: #fff;
-    transition: all $transitionTime;
-    opacity: 0.85;
-    &:hover {
-      opacity: 1;
+    color: $defaultTextColor;
+    font-weight: 500;
+    transition: color $transitionTime;
+    &:hover,
+    &:focus,
+    &.active {
+      color: $accentColor;
     }
   }
 }
