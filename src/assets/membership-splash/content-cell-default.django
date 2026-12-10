@@ -6,8 +6,8 @@
       <h1><a href="{% url 'index' %}">Become a member!</a></h1>
     {% endcomment %}
     <p>Membership is for one calendar year, and costs €25 for
-    academics and €50 for everyone else. Members get a newsletter, a vote
-    at the General Assembly, and discounts on selected DdS events.</p>
+    academics and €50 for everyone else. Members get a newsletter and a vote
+    at the General Assembly.</p>
     <p>
       {% comment %}
         {# Button option for a dark theme #}
